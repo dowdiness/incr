@@ -78,7 +78,7 @@ pub fn mark_reachable(
       Disposed => continue
       _ => ()
     }
-    reachable.add(id)
+    reachable.insert(id)
     for dep in core.cell_ops[id.id].gc_dependencies() {
       worklist.push(dep)
     }

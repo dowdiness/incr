@@ -40,7 +40,7 @@ pub fn[T : Hash + Eq] Relation::Relation(
     },
     drain_delta: () => {
       for item in delta.val {
-        current.val.add(item)
+        current.val.insert(item)
       }
     },
     is_delta_empty: () => delta.val.is_empty(),
@@ -102,9 +102,9 @@ pub fn[T : Hash + Eq] Relation::insert(self : Relation[T], value : T) -> Bool {
     if self.staged_delta.val.contains(value) {
       return false
     }
-    self.staged_delta.val.add(value)
+    self.staged_delta.val.insert(value)
   } else {
-    self.delta.val.add(value)
+    self.delta.val.insert(value)
   }
   true
 }

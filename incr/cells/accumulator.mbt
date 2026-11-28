@@ -329,7 +329,7 @@ pub fn[T] Accumulator::push(
   self.rt.accumulator_commit_hook
   .ensure_for_cell(m_id)
   .ensure_touched()
-  .add(self.slot_id)
+  .insert(self.slot_id)
 }
 
 ///|

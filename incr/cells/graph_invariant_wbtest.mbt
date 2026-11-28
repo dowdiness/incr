@@ -289,7 +289,7 @@ fn has_live_push_downstream(rt : Runtime, from : CellId) -> Bool {
     if rt.is_cell_disposed(id) {
       continue
     }
-    visited.add(id)
+    visited.insert(id)
     if is_live_push_cell(rt, id) {
       return true
     }
@@ -364,7 +364,7 @@ fn all_graph_invariants_hold(rt : Runtime) -> Bool {
 
 ///|
 fn graph_op_gen() -> @gen.Generator[GraphOp] {
-  let int50 = @gen.int_range(0, 50)
+  let int50 = @gen.int_range(inclusive=false, 0, 50)
   let pair = int50.zip(int50)
   @gen.one_of([
     int50.map(v => GraphOp::SetA(v)),

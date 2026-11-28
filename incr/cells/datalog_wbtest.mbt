@@ -385,7 +385,7 @@ test "get_changed_at: relation duplicate frontier preserves changed_at" {
   })
   inspect(m.read_or_abort(), content="true")
   // Inject a duplicate frontier to pin RelationData's net-change check.
-  rel.delta.val.add(1)
+  rel.delta.val.insert(1)
   rt.fixpoint()
   inspect(rt.get_changed_at(rel.id()) == changed_at_before, content="true")
   inspect(m.read_or_abort(), content="true")
@@ -418,7 +418,7 @@ test "fixpoint: disposed relation frontier is skipped" {
   let rt = Runtime::Runtime()
   let rel : Relation[Int32] = Relation::Relation(rt)
   rel.dispose()
-  rel.delta.val.add(42)
+  rel.delta.val.insert(42)
   let changed_ids = @kernel.run_fixpoint(rt.core, rt.datalog)
   assert_false(changed_ids.contains(rel.id()))
   assert_true(rel.delta.val.contains(42))

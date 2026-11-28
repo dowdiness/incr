@@ -95,7 +95,7 @@ fn Runtime::complete_batch_frame_success(self : Runtime) -> Unit {
       for entry in frame.undo_entries {
         if !parent.has_undo_for(entry.cell_id) {
           parent.undo_entries.push(entry)
-          parent.undo_ids.add(entry.cell_id)
+          parent.undo_ids.insert(entry.cell_id)
         }
       }
     }
@@ -160,7 +160,7 @@ pub fn Runtime::record_batch_rollback(
     return
   }
   frame.undo_entries.push({ cell_id, rollback, })
-  frame.undo_ids.add(cell_id)
+  frame.undo_ids.insert(cell_id)
 }
 
 ///|

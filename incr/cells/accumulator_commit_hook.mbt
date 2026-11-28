@@ -178,12 +178,12 @@ impl MemoCommitPhase for AccumulatorCommitHook with fn after_success(
   let all_slots : @hashset.HashSet[@incr_types.AccumulatorId] = @hashset.HashSet([],
   )
   for s in state.prev_contributions {
-    all_slots.add(s)
+    all_slots.insert(s)
   }
   match state.touched {
     Some(t) =>
       for s in t {
-        all_slots.add(s)
+        all_slots.insert(s)
       }
     None => ()
   }
@@ -197,7 +197,7 @@ impl MemoCommitPhase for AccumulatorCommitHook with fn after_success(
     }
     (slot.finalize_memo)(cell_id, current_revision)
     if (slot.has_buffer_for)(cell_id) {
-      new_contributions.add(slot_id)
+      new_contributions.insert(slot_id)
     }
   }
   cell.accumulator_reads.clear()

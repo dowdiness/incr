@@ -132,9 +132,9 @@ fn[K : Hash + Eq, V : Eq] MapRelation::record_net_change(
       if resolved == v {
         self.changed_keys.val.remove(key)
       } else {
-        self.changed_keys.val.add(key)
+        self.changed_keys.val.insert(key)
       }
-    None => self.changed_keys.val.add(key)
+    None => self.changed_keys.val.insert(key)
   }
 }
 
