@@ -24,7 +24,7 @@ pub fn diff_and_update_subscribers(
     None => {
       let s : @hashset.HashSet[CellId] = @hashset.HashSet([])
       for dep in new_deps {
-        s.add(dep)
+        s.insert(dep)
       }
       s
     }
@@ -39,7 +39,7 @@ pub fn diff_and_update_subscribers(
   if changed {
     let old_seen : @hashset.HashSet[CellId] = @hashset.HashSet([])
     for dep in old_deps {
-      old_seen.add(dep)
+      old_seen.insert(dep)
       if !new_seen.contains(dep) {
         remove_subscriber(core, pull, push, datalog, dep, cell_id)
       }

@@ -595,8 +595,8 @@ fn deps_oracle_holds(rt : Runtime) -> Bool {
           let cur = worklist[wi]
           wi += 1
           guard !visited.contains(cur) else { continue }
-          visited.add(cur)
-          has_push_downstream.add(cur)
+          visited.insert(cur)
+          has_push_downstream.insert(cur)
           for dep in cell_dependencies(rt, cur) {
             guard !visited.contains(dep) else { continue }
             guard !rt.is_cell_disposed(dep) else { continue }

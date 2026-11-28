@@ -52,7 +52,7 @@ fn Runtime::normalize_static_derived_deps(
   for dep in deps {
     self.validate_cell(dep, "static derived dependency")
     if !seen.contains(dep) {
-      seen.add(dep)
+      seen.insert(dep)
       normalized.push(dep)
     }
   }

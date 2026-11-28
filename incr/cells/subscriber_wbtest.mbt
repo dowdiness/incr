@@ -85,7 +85,7 @@ test "subscriber: dependents ignores stale reactive id after slot reuse" {
   let downstream = EagerDerived::EagerDerived(rt, () => reused.get() * 2)
   inspect(rt.dependents(reused.id()).contains(downstream.id()), content="true")
   // Keep stale dispatch metadata non-empty to pin the disposed guard ordering.
-  rt.core.cell_ops[old_id.id].subscribers().add(downstream.id())
+  rt.core.cell_ops[old_id.id].subscribers().insert(downstream.id())
   inspect(rt.dependents(old_id).length(), content="0")
 }
 

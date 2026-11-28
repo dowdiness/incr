@@ -25,14 +25,14 @@ fn prop_revision_value_tracks_steps(steps : Int32) -> Bool {
 
 ///|
 test "revision quickcheck: next strictly increases" {
-  let steps_gen = @gen.int_range(0, 32)
+  let steps_gen = @gen.int_range(inclusive=false, 0, 32)
   let prop = @qc.forall(steps_gen, prop_revision_next_strictly_increases)
   @qc.quick_check(prop, max_success=100)
 }
 
 ///|
 test "revision quickcheck: value tracks step count from initial" {
-  let steps_gen = @gen.int_range(0, 32)
+  let steps_gen = @gen.int_range(inclusive=false, 0, 32)
   let prop = @qc.forall(steps_gen, prop_revision_value_tracks_steps)
   @qc.quick_check(prop, max_success=100)
 }

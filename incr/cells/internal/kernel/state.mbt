@@ -117,7 +117,7 @@ pub fn ActiveQuery::record(self : ActiveQuery, dep : CellId) -> Unit {
   if self.seen.contains(dep) {
     return
   }
-  self.seen.add(dep)
+  self.seen.insert(dep)
   self.dependencies.push(dep)
 }
 

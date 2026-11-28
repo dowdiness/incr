@@ -47,7 +47,7 @@ fn bench_restore(b : @bench.T, n : Int32) -> Unit {
     let touched : @hashset.HashSet[@incr_types.AccumulatorId] = @hashset.HashSet([],
     )
     for tid in touched_ids {
-      touched.add(tid)
+      touched.insert(tid)
     }
     let state : RecomputeState = {
       prev_contributions: prev_ids,

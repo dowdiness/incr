@@ -207,7 +207,7 @@ pub fn add_subscriber(
   if subs.contains(subscriber) {
     return
   }
-  subs.add(subscriber)
+  subs.insert(subscriber)
   if is_live_subscriber(core, pull, subscriber) {
     propagate_liveness(core, pull, push, datalog, dep, 1)
   }
