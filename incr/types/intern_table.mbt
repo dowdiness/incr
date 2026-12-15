@@ -21,7 +21,7 @@ pub extend InternId with Show::{output, to_string}
 pub extend InternId with Hash::{hash, hash_combine}
 
 ///|
-pub extend InternId with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend InternId with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub impl Show for InternId with fn output(self, logger) {

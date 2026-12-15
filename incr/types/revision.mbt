@@ -24,7 +24,7 @@ pub extend Revision with Eq::{not_equal, equal}
 pub extend Revision with Debug::{to_repr}
 
 ///|
-pub extend Revision with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Revision with Compare::{compare, lt, le, ge, gt}
 
 ///|
 /// Returns the initial revision (revision 0).
@@ -79,7 +79,7 @@ pub extend Durability with Eq::{not_equal, equal}
 pub extend Durability with Debug::{to_repr}
 
 ///|
-pub extend Durability with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Durability with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend Durability with Show::{output, to_string}
