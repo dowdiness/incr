@@ -17,28 +17,28 @@ WORK
 expected_diagnostic() {
   case "$1" in
     node_reference_fields.mbt.disabled)
-      printf '%s' 'NodeReference has no field node'
+      printf '%s' 'nodeflow.NodeReference, which is a abstract type'
       ;;
     parameter_constructor.mbt.disabled)
-      printf '%s' 'Cannot create values of the read-only type'
+      printf '%s' 'nodeflow.ParameterReference, which is a abstract type'
       ;;
     node_parameter_method.mbt.disabled)
       printf '%s' 'NodeReference has no method parameter'
       ;;
     action_reference_fields.mbt.disabled)
-      printf '%s' 'ActionReference has no field action'
+      printf '%s' 'nodeflow.ActionReference, which is a abstract type'
       ;;
     nodeflow_runtime.mbt.disabled)
-      printf '%s' 'Nodeflow has no field runtime'
+      printf '%s' 'nodeflow.Nodeflow, which is a abstract type'
       ;;
     port_reference_fields.mbt.disabled)
-      printf '%s' 'PortReference has no field port'
+      printf '%s' 'nodeflow.PortReference, which is a abstract type'
       ;;
     availability_prepared.mbt.disabled)
       printf '%s' 'which is a variant type and not a struct'
       ;;
     document_fields.mbt.disabled)
-      printf '%s' 'GraphDocument has no field wire'
+      printf '%s' 'nodeflow.GraphDocument, which is a abstract type'
       ;;
     *)
       echo "FAIL: no expected diagnostic for $1" >&2
