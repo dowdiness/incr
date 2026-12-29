@@ -1,7 +1,7 @@
 ///|
 /// The owned, execution-independent representation of a Semantic Graph.
-pub struct GraphDocument {
-  priv wire : DocumentWire
+struct GraphDocument {
+  wire : DocumentWire
 }
 
 ///|
@@ -59,9 +59,9 @@ pub suberror GraphRestorationError {
 
 ///|
 /// The atomic result of restoring a document.
-pub struct GraphRestoration {
-  priv graph : Nodeflow
-  priv snapshot : SurfaceSnapshot
+struct GraphRestoration {
+  graph : Nodeflow
+  snapshot : SurfaceSnapshot
 }
 
 ///|

@@ -3,11 +3,11 @@ const MAX_REMOTE_EVIDENCE_SNAPSHOTS : Int32 = 16
 
 ///|
 /// An immutable worksheet snapshot captured by the adapter boundary.
-pub struct AdapterCellSnapshot {
-  priv id : @typed_spreadsheet.CellId
-  priv present : Bool
-  priv kind : @typed_spreadsheet.CellKind?
-  priv result : @typed_spreadsheet.CellResult
+struct AdapterCellSnapshot {
+  id : @typed_spreadsheet.CellId
+  present : Bool
+  kind : @typed_spreadsheet.CellKind?
+  result : @typed_spreadsheet.CellResult
 }
 
 ///|
@@ -50,10 +50,10 @@ fn AdapterCellSnapshot::from_worksheet(
 
 ///|
 /// An immutable before/after pair for one captured cell.
-pub struct AdapterCellSnapshotChange {
-  priv id : @typed_spreadsheet.CellId
-  priv before : AdapterCellSnapshot
-  priv after : AdapterCellSnapshot
+struct AdapterCellSnapshotChange {
+  id : @typed_spreadsheet.CellId
+  before : AdapterCellSnapshot
+  after : AdapterCellSnapshot
 }
 
 ///|
@@ -79,10 +79,10 @@ pub fn AdapterCellSnapshotChange::after(
 
 ///|
 /// An immutable bounded trace copied from the private worksheet.
-pub struct AdapterTrace {
-  priv recomputed : ReadOnlyArray[@typed_spreadsheet.CellId]
-  priv changed : ReadOnlyArray[@typed_spreadsheet.CellId]
-  priv unchanged : ReadOnlyArray[@typed_spreadsheet.CellId]
+struct AdapterTrace {
+  recomputed : ReadOnlyArray[@typed_spreadsheet.CellId]
+  changed : ReadOnlyArray[@typed_spreadsheet.CellId]
+  unchanged : ReadOnlyArray[@typed_spreadsheet.CellId]
 }
 
 ///|
@@ -119,11 +119,11 @@ fn AdapterTrace::from_worksheet(
 
 ///|
 /// The result of one observed application command.
-pub struct ObservedApplyResult {
-  priv result : AdapterApplyResult
-  priv target : @typed_spreadsheet.CellId?
-  priv trace : AdapterTrace?
-  priv snapshots : ReadOnlyArray[AdapterCellSnapshotChange]
+struct ObservedApplyResult {
+  result : AdapterApplyResult
+  target : @typed_spreadsheet.CellId?
+  trace : AdapterTrace?
+  snapshots : ReadOnlyArray[AdapterCellSnapshotChange]
 }
 
 ///|
@@ -154,11 +154,11 @@ pub fn ObservedApplyResult::snapshots(
 
 ///|
 /// A bounded trace and before/after evidence captured around remote projection.
-pub struct ObservedRemoteApplyResult {
-  priv result : RemoteApplyResult
-  priv targets : ReadOnlyArray[@typed_spreadsheet.CellId]
-  priv trace : AdapterTrace
-  priv snapshots : ReadOnlyArray[AdapterCellSnapshotChange]
+struct ObservedRemoteApplyResult {
+  result : RemoteApplyResult
+  targets : ReadOnlyArray[@typed_spreadsheet.CellId]
+  trace : AdapterTrace
+  snapshots : ReadOnlyArray[AdapterCellSnapshotChange]
 }
 
 ///|

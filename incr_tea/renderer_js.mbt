@@ -1295,16 +1295,16 @@ fn[Msg : Eq] diff_keyed_children(
 
 ///|
 #cfg(target="js")
-pub struct BrowserRoot[Msg] {
-  priv watched : WatchedHtmlRoot[Msg]
-  priv host : DomElement
+struct BrowserRoot[Msg] {
+  watched : WatchedHtmlRoot[Msg]
+  host : DomElement
   // Mount-time boundary resolvers for DOM payload events and keyboard actions.
   // They stay at the browser boundary (never in the cacheable `Html` value);
   // roots without a payload family use defaults that ignore every payload.
-  priv payload_resolvers : PayloadResolvers[Msg]
-  priv mut rendered : Rendered[Msg]?
-  priv mut active : Bool
-  priv mut mount_handle : ProgramMountHandle?
+  payload_resolvers : PayloadResolvers[Msg]
+  mut rendered : Rendered[Msg]?
+  mut active : Bool
+  mut mount_handle : ProgramMountHandle?
 }
 
 ///|
@@ -1449,28 +1449,28 @@ fn[Msg] BrowserRoot::drain_after_flush_if_active(
 
 ///|
 #cfg(target="js")
-pub struct BrowserRenderer[Msg] {
-  priv runtime : @incr.Runtime
+struct BrowserRenderer[Msg] {
+  runtime : @incr.Runtime
   // Mounted roots. Active roots flush on every animation frame; inactive roots
   // stay attached but skip scheduled flush reads until activation.
-  priv mut roots : Array[BrowserRoot[Msg]]
+  mut roots : Array[BrowserRoot[Msg]]
   // Detached-but-alive roots (#209): removed from the DOM but their Program is
   // kept so they can be re-attached. The renderer still owns them, so `dispose`
   // tears them down too instead of leaking them.
-  priv mut detached : Array[BrowserRoot[Msg]]
-  priv stats : RenderStats
-  priv view_ids : Ref[Array[@incr.CellId]]
+  mut detached : Array[BrowserRoot[Msg]]
+  stats : RenderStats
+  view_ids : Ref[Array[@incr.CellId]]
   // Per-root stats mapping for labeled recompute counting.
-  priv view_id_to_label : Ref[Array[(@incr.CellId, String, RenderStats)]]
-  priv mut frame_scheduled : Bool
-  priv after_flush : (RenderStats) -> Unit
+  view_id_to_label : Ref[Array[(@incr.CellId, String, RenderStats)]]
+  mut frame_scheduled : Bool
+  after_flush : (RenderStats) -> Unit
   // Lifecycle (#209). The two listener ids are removed on dispose so a torn-down
   // renderer stops reacting to runtime changes and view recomputes. The
   // on_change id is set after construction because its listener closure captures
   // `renderer` itself; it is `None` only during that construction window.
-  priv mut disposed : Bool
-  priv derived_listener_id : @incr.ListenerId
-  priv mut on_change_listener_id : @incr.ListenerId?
+  mut disposed : Bool
+  derived_listener_id : @incr.ListenerId
+  mut on_change_listener_id : @incr.ListenerId?
 }
 
 ///|
@@ -1764,8 +1764,8 @@ pub fn[Msg : Eq] BrowserRenderer::activate(
 /// catch-up flush and after-flush drain, so call it only when those early effects
 /// are acceptable for that root.
 #cfg(target="js")
-pub struct BrowserRootActivationController[Msg] {
-  priv renderer : BrowserRenderer[Msg]
+struct BrowserRootActivationController[Msg] {
+  renderer : BrowserRenderer[Msg]
 }
 
 ///|

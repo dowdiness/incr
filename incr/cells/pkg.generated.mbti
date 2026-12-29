@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "dowdiness/incr/cells"
 
 import {
@@ -24,9 +24,7 @@ pub fn AcceptStatus::output(Self, &Logger) -> Unit
 pub fn AcceptStatus::to_string(Self) -> String
 pub impl Show for AcceptStatus
 
-pub struct AcceptedDerived[V, E] {
-  // private fields
-}
+type AcceptedDerived[V, E]
 pub fn[V : Eq, E : Eq] AcceptedDerived::AcceptedDerived(Runtime, () -> Result[V, E], label? : String) -> Self[V, E]
 pub fn[V, E] AcceptedDerived::accepted(Self[V, E]) -> Result[V?, @types.ReadError]
 pub fn[V, E] AcceptedDerived::accepted_changed_at(Self[V, E]) -> @types.Revision
@@ -52,9 +50,7 @@ pub struct AcceptedSnapshot[V, E] {
 pub fn[V : Eq, E : Eq] AcceptedSnapshot::equal(Self[V, E], Self[V, E]) -> Bool
 pub fn[V : Eq, E : Eq] AcceptedSnapshot::not_equal(Self[V, E], Self[V, E]) -> Bool
 
-pub struct Accumulator[T] {
-  // private fields
-}
+type Accumulator[T]
 pub fn[T : Eq] Accumulator::Accumulator(Runtime, label? : String) -> Self[T]
 pub fn[T] Accumulator::debug(Self[T]) -> String
 pub fn[T] Accumulator::dispose(Self[T]) -> Unit
@@ -169,9 +165,7 @@ pub fn[T] EagerDerived::read(Self[T]) -> T
 pub fn[T] EagerDerived::watch(Self[T]) -> Watch[T]
 pub impl[T] InputFieldOwner for EagerDerived[T]
 
-pub struct Effect {
-  // private fields
-}
+type Effect
 pub fn Effect::Effect(Runtime, () -> Unit) -> Self
 pub fn Effect::cell_ids(Self) -> Array[@types.CellId]
 pub fn Effect::dispose(Self) -> Unit
@@ -339,9 +333,7 @@ pub fn Runtime::remove_derived_event_listener(Self, @types.ListenerId) -> Unit r
 pub fn Runtime::remove_on_change_listener(Self, @types.ListenerId) -> Unit
 pub fn Runtime::set_on_change(Self, () -> Unit) -> Unit
 
-pub struct Scope {
-  // private fields
-}
+type Scope
 pub fn[V : Eq, E : Eq] Scope::accepted_derived(Self, () -> Result[V, E], label? : String) -> AcceptedDerived[V, E]
 pub fn[V : @types.BackdateEq, E : Eq] Scope::accepted_memo(Self, () -> Result[V, E], label? : String) -> AcceptedDerived[V, E]
 pub fn[T : Eq] Scope::accumulator(Self, label? : String) -> Accumulator[T]
@@ -369,9 +361,7 @@ pub fn[T : Eq] Scope::watch_reachable(Self, ReachableDerived[T]) -> Watch[T]
 pub impl @debug.Debug for Scope
 
 #derive(@debug.Debug)
-pub struct Watch[T] {
-  // private fields
-}
+type Watch[T]
 pub fn[T] Watch::dispose(Self[T]) -> Unit
 pub fn[T] Watch::is_disposed(Self[T]) -> Bool
 pub fn[T] Watch::read(Self[T]) -> Result[T, @types.ReadError]

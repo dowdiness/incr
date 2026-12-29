@@ -5,8 +5,8 @@
 /// explicit. Finish with `to_array()` before passing attributes to an element
 /// constructor.
 #cfg(target="js")
-pub struct Attrs {
-  priv values : Array[Attribute]
+struct Attrs {
+  values : Array[Attribute]
 }
 
 ///|

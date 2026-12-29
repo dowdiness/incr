@@ -10,11 +10,11 @@ priv struct DirectAttrId {
 /// Static attribute data for the minimal Incremental TEA HTML subset.
 #derive(Eq, Debug)
 #cfg(target="js")
-pub struct Attribute {
-  priv name : String
-  priv value : String
-  priv direct : DirectAttrId?
-  priv bool_value : Bool?
+struct Attribute {
+  name : String
+  value : String
+  direct : DirectAttrId?
+  bool_value : Bool?
 }
 
 ///|
@@ -192,9 +192,9 @@ fn EventActions::action_mask(self : EventActions) -> Int32 {
 /// applied to the live DOM event by the renderer, so cacheable `Html` values
 /// still store only pure ids and static descriptor flags.
 #cfg(target="js")
-pub struct KeyEventDispatch[Msg] {
-  priv message : Msg?
-  priv actions : EventActions
+struct KeyEventDispatch[Msg] {
+  message : Msg?
+  actions : EventActions
 }
 
 ///|
@@ -321,10 +321,10 @@ priv enum EventSpec[Msg] {
 /// view computations do not allocate or cache browser callback closures.
 #derive(Eq, Debug)
 #cfg(target="js")
-pub struct EventBinding[Msg] {
-  priv name : String
-  priv spec : EventSpec[Msg]
-  priv actions : EventActions
+struct EventBinding[Msg] {
+  name : String
+  spec : EventSpec[Msg]
+  actions : EventActions
 }
 
 ///|
@@ -375,8 +375,8 @@ priv enum HtmlRepr[Msg] {
 /// that defensively copy arrays, preserving stable `Html : Eq` cache behavior.
 #derive(Eq, Debug)
 #cfg(target="js")
-pub struct Html[Msg] {
-  priv repr : HtmlRepr[Msg]
+struct Html[Msg] {
+  repr : HtmlRepr[Msg]
 }
 
 ///|

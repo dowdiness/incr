@@ -38,11 +38,11 @@ pub extend CounterView with Debug::{to_repr}
 /// `count`, `title`, and `unrelated` are separate `InputField` values owned by
 /// the component scope. The watched view reads only `count` and `title`, so
 /// updating `unrelated` leaves the view root fresh.
-pub struct CounterApp {
-  priv program : Program[CounterMsg, CounterView]
-  priv count : @incr.InputField[Int32]
-  priv title : @incr.InputField[String]
-  priv unrelated : @incr.InputField[Int32]
+struct CounterApp {
+  program : Program[CounterMsg, CounterView]
+  count : @incr.InputField[Int32]
+  title : @incr.InputField[String]
+  unrelated : @incr.InputField[Int32]
 }
 
 ///|

@@ -16,11 +16,11 @@ priv struct EvalSession {
 
 ///|
 /// A tracked read capability valid only during one Query invocation.
-pub struct QueryContext {
-  priv session : EvalSession
-  priv invocation : Ref[Bool]
-  priv frame : Ref[TrackingFrame?]
-  priv first_failure : Ref[ReadError?]
+struct QueryContext {
+  session : EvalSession
+  invocation : Ref[Bool]
+  frame : Ref[TrackingFrame?]
+  first_failure : Ref[ReadError?]
 }
 
 ///|

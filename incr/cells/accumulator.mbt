@@ -4,18 +4,18 @@
 /// Typed buffers (`per_memo`, `prev_push_sets`) live on the handle; runtime
 /// holds only type-erased closures in SlotMeta. See the design doc
 /// `docs/superpowers/specs/2026-04-19-accumulator-api-design.md`.
-pub struct Accumulator[T] {
-  priv rt : Runtime
-  priv slot_id : @incr_types.AccumulatorId
-  priv label : String?
+struct Accumulator[T] {
+  rt : Runtime
+  slot_id : @incr_types.AccumulatorId
+  label : String?
   // Typed per-memo buffer: the values this memo pushed in its latest
   // successful compute. Read by Memo::accumulated(_peek).
-  priv per_memo : @hashmap.HashMap[CellId, Array[T]]
+  per_memo : @hashmap.HashMap[CellId, Array[T]]
   // Snapshot of per_memo taken at BEFORE_CLOSURE; restored on ON_ABORT.
-  priv prev_push_sets : @hashmap.HashMap[CellId, Array[T]]
+  prev_push_sets : @hashmap.HashMap[CellId, Array[T]]
   // Per-memo revision bumped in finalize_memo when push-set differs
   // across recomputes. Reader records this in its accumulator_reads.
-  priv push_revised_at : @hashmap.HashMap[CellId, Revision]
+  push_revised_at : @hashmap.HashMap[CellId, Revision]
 }
 
 ///|

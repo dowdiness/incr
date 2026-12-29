@@ -4,8 +4,8 @@
 /// A `Cmd` describes follow-up work returned by `update`. The program
 /// scheduler executes commands after the current `Runtime::batch` commits.
 /// Post-render commands are queued for the browser renderer's next flush.
-pub struct Cmd[Msg] {
-  priv command : Command[Msg]
+struct Cmd[Msg] {
+  command : Command[Msg]
 }
 
 ///|

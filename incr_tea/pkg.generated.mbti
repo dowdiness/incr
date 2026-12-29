@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "dowdiness/incr_tea"
 
 import {
@@ -84,16 +84,12 @@ pub fn[Msg] ul(attrs? : Array[Attribute], events? : Array[EventBinding[Msg]], Ar
 
 // Types and methods
 #derive(Eq, @debug.Debug)
-pub struct Attribute {
-  // private fields
-}
+type Attribute
 pub fn Attribute::equal(Self, Self) -> Bool
 pub fn Attribute::not_equal(Self, Self) -> Bool
 pub fn Attribute::to_repr(Self) -> @debug.Repr
 
-pub struct Attrs {
-  // private fields
-}
+type Attrs
 pub fn Attrs::append(Self, Attribute) -> Self
 pub fn Attrs::aria(Self, String, String) -> Self
 pub fn Attrs::aria_bool(Self, String, Bool) -> Self
@@ -109,9 +105,7 @@ pub fn Attrs::selected(Self, Bool) -> Self
 pub fn Attrs::to_array(Self) -> Array[Attribute]
 pub fn Attrs::value(Self, String) -> Self
 
-pub struct BrowserRenderer[Msg] {
-  // private fields
-}
+type BrowserRenderer[Msg]
 pub fn[Msg : Eq] BrowserRenderer::BrowserRenderer(@cells.Runtime, after_flush? : (RenderStats) -> Unit) -> Self[Msg]
 pub fn[Msg : Eq] BrowserRenderer::activate(Self[Msg], BrowserRoot[Msg]) -> Unit
 pub fn[Msg] BrowserRenderer::deactivate(Self[Msg], BrowserRoot[Msg]) -> Unit
@@ -124,13 +118,9 @@ pub fn[Msg : Eq] BrowserRenderer::reattach(Self[Msg], BrowserRoot[Msg]) -> Unit
 pub fn[Msg] BrowserRenderer::root_stats(Self[Msg]) -> Array[RootStats]
 pub fn[Msg] BrowserRenderer::stats(Self[Msg]) -> RenderStats
 
-pub struct BrowserRoot[Msg] {
-  // private fields
-}
+type BrowserRoot[Msg]
 
-pub struct BrowserRootActivationController[Msg] {
-  // private fields
-}
+type BrowserRootActivationController[Msg]
 pub fn[Msg] BrowserRootActivationController::BrowserRootActivationController(BrowserRenderer[Msg]) -> Self[Msg]
 pub fn[Msg] BrowserRootActivationController::hide(Self[Msg], BrowserRoot[Msg]) -> Unit
 pub fn[Msg : Eq] BrowserRootActivationController::prewarm(Self[Msg], BrowserRoot[Msg]) -> Unit
@@ -150,9 +140,7 @@ pub struct CheckedPayload {
 }
 pub fn CheckedPayload::CheckedPayload(Bool) -> Self
 
-pub struct Cmd[Msg] {
-  // private fields
-}
+type Cmd[Msg]
 pub fn[Msg] Cmd::after_flush(((Self[Msg]) -> Unit) -> Unit) -> Self[Msg]
 pub fn[Msg] Cmd::batch(ArrayView[Self[Msg]]) -> Self[Msg]
 pub fn[Msg] Cmd::effect(((Self[Msg]) -> Unit) -> Unit) -> Self[Msg]
@@ -160,9 +148,7 @@ pub fn[Msg] Cmd::focus_element_by_id(String, select? : Bool) -> Self[Msg]
 pub fn[Msg] Cmd::message(Msg) -> Self[Msg]
 pub fn[Msg] Cmd::none() -> Self[Msg]
 
-pub struct CounterApp {
-  // private fields
-}
+type CounterApp
 pub fn CounterApp::CounterApp() -> Self
 pub fn CounterApp::count(Self) -> Int32?
 pub fn CounterApp::dispatch(Self, CounterMsg) -> Bool
@@ -209,24 +195,18 @@ pub fn DemoMsg::to_repr(Self) -> @debug.Repr
 pub type DomElement
 
 #derive(Eq, @debug.Debug)
-pub struct EventBinding[Msg] {
-  // private fields
-}
+type EventBinding[Msg]
 pub fn[Msg : Eq] EventBinding::equal(Self[Msg], Self[Msg]) -> Bool
 pub fn[Msg : Eq] EventBinding::not_equal(Self[Msg], Self[Msg]) -> Bool
 pub fn[Msg : @debug.Debug] EventBinding::to_repr(Self[Msg]) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
-pub struct Html[Msg] {
-  // private fields
-}
+type Html[Msg]
 pub fn[Msg : Eq] Html::equal(Self[Msg], Self[Msg]) -> Bool
 pub fn[Msg : Eq] Html::not_equal(Self[Msg], Self[Msg]) -> Bool
 pub fn[Msg : @debug.Debug] Html::to_repr(Self[Msg]) -> @debug.Repr
 
-pub struct KeyEventDispatch[Msg] {
-  // private fields
-}
+type KeyEventDispatch[Msg]
 pub fn[Msg] KeyEventDispatch::actions(prevent_default? : Bool, stop_propagation? : Bool) -> Self[Msg]
 pub fn[Msg] KeyEventDispatch::message(Msg, prevent_default? : Bool, stop_propagation? : Bool) -> Self[Msg]
 
@@ -275,9 +255,7 @@ pub struct PointerPayload {
 }
 pub fn PointerPayload::PointerPayload(Int32, String, Double, Double, Double, Double, Int32, Int32, Bool, Bool, Bool, Bool) -> Self
 
-pub struct Program[Msg, View] {
-  // private fields
-}
+type Program[Msg, View]
 pub fn[Msg, View : Eq] Program::Program(@cells.Runtime, @cells.Scope, (Msg) -> Cmd[Msg], () -> View raise Failure, label? : String) -> Self[Msg, View]
 pub fn[Msg, View] Program::dispatch(Self[Msg, View], Msg) -> Bool
 pub fn[Msg, View] Program::dispose(Self[Msg, View]) -> Unit
@@ -289,9 +267,7 @@ pub fn[Msg : Eq, Model, View : Eq] Program::stateful(@cells.Runtime, Model, (Msg
 pub fn[Msg : Eq, Model, View : Eq] Program::stateful_cmd(@cells.Runtime, Model, (Msg, Model) -> (Model, Cmd[Msg]), (Model) -> View, subscriptions? : (Model) -> @hashmap.HashMap[SubKey, SubSpec[Msg]], label? : String) -> Self[Msg, View]
 pub fn[Msg : Eq, View : Eq] Program::with_subscriptions(@cells.Runtime, @cells.Scope, (Msg) -> Cmd[Msg], () -> View raise Failure, () -> @hashmap.HashMap[SubKey, SubSpec[Msg]] raise Failure, label? : String) -> Self[Msg, View]
 
-pub struct RenderStats {
-  // private fields
-}
+type RenderStats
 pub fn RenderStats::RenderStats() -> Self
 pub fn RenderStats::activation_flushes(Self) -> Int32
 pub fn RenderStats::add(Self, Self) -> Self

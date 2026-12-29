@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "dowdiness/incr/types"
 
 import {
@@ -58,12 +58,12 @@ pub(all) enum Durability {
 }
 pub fn Durability::compare(Self, Self) -> Int32
 pub fn Durability::equal(Self, Self) -> Bool
+pub fn Durability::ge(Self, Self) -> Bool
+pub fn Durability::gt(Self, Self) -> Bool
 pub fn Durability::index(Self) -> Int32
+pub fn Durability::le(Self, Self) -> Bool
+pub fn Durability::lt(Self, Self) -> Bool
 pub fn Durability::not_equal(Self, Self) -> Bool
-pub fn Durability::op_ge(Self, Self) -> Bool
-pub fn Durability::op_gt(Self, Self) -> Bool
-pub fn Durability::op_le(Self, Self) -> Bool
-pub fn Durability::op_lt(Self, Self) -> Bool
 pub fn Durability::output(Self, &Logger) -> Unit
 pub fn Durability::to_repr(Self) -> @debug.Repr
 pub fn Durability::to_string(Self) -> String
@@ -88,22 +88,20 @@ pub struct InternId {
 }
 pub fn InternId::compare(Self, Self) -> Int32
 pub fn InternId::equal(Self, Self) -> Bool
+pub fn InternId::ge(Self, Self) -> Bool
+pub fn InternId::gt(Self, Self) -> Bool
 pub fn InternId::hash(Self) -> Int32
 pub fn InternId::hash_combine(Self, Hasher) -> Unit
+pub fn InternId::le(Self, Self) -> Bool
+pub fn InternId::lt(Self, Self) -> Bool
 pub fn InternId::not_equal(Self, Self) -> Bool
-pub fn InternId::op_ge(Self, Self) -> Bool
-pub fn InternId::op_gt(Self, Self) -> Bool
-pub fn InternId::op_le(Self, Self) -> Bool
-pub fn InternId::op_lt(Self, Self) -> Bool
 pub fn InternId::output(Self, &Logger) -> Unit
 pub fn InternId::to_repr(Self) -> @debug.Repr
 pub fn InternId::to_string(Self) -> String
 pub impl Hash for InternId
 pub impl Show for InternId
 
-pub struct InternTable[T] {
-  // private fields
-}
+type InternTable[T]
 pub fn[T] InternTable::get(Self[T], InternId) -> T
 pub fn[T : Hash + Eq] InternTable::intern(Self[T], T) -> InternId
 pub fn[T] InternTable::len(Self[T]) -> Int32
@@ -150,13 +148,13 @@ pub struct Revision {
 pub fn Revision::compare(Self, Self) -> Int32
 pub fn Revision::default() -> Self
 pub fn Revision::equal(Self, Self) -> Bool
+pub fn Revision::ge(Self, Self) -> Bool
+pub fn Revision::gt(Self, Self) -> Bool
 pub fn Revision::initial() -> Self
+pub fn Revision::le(Self, Self) -> Bool
+pub fn Revision::lt(Self, Self) -> Bool
 pub fn Revision::next(Self) -> Self
 pub fn Revision::not_equal(Self, Self) -> Bool
-pub fn Revision::op_ge(Self, Self) -> Bool
-pub fn Revision::op_gt(Self, Self) -> Bool
-pub fn Revision::op_le(Self, Self) -> Bool
-pub fn Revision::op_lt(Self, Self) -> Bool
 pub fn Revision::to_repr(Self) -> @debug.Repr
 
 pub(all) struct RuleId {

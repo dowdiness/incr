@@ -20,9 +20,9 @@ pub(all) enum CutoffKind {
 /// A compact cutoff workload: each step publishes the trigger Source before
 /// the evaluator reads the fixed Query key.
 #derive(Debug)
-pub struct CutoffScript {
-  priv kind : CutoffKind
-  priv steps : Array[Int32]
+struct CutoffScript {
+  kind : CutoffKind
+  steps : Array[Int32]
 }
 
 ///|
@@ -229,10 +229,10 @@ fn validate_script(
 ///|
 /// A two-phase script shared by Fresh and incremental adapters.
 #derive(Debug)
-pub struct Script {
-  priv scenario : Scenario
-  priv initial_sources : Array[SourceInit]
-  priv operations : Array[Operation]
+struct Script {
+  scenario : Scenario
+  initial_sources : Array[SourceInit]
+  operations : Array[Operation]
 }
 
 ///|

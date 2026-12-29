@@ -1,13 +1,13 @@
 ///|
 /// Mutable instrumentation counters for mounted watched HTML roots.
 #cfg(target="js")
-pub struct RenderStats {
-  priv mut view_recomputes : Int32
-  priv mut patch_attempts : Int32
-  priv mut skipped_patches : Int32
-  priv mut frame_flushes : Int32
-  priv mut inactive_skipped_flushes : Int32
-  priv mut activation_flushes : Int32
+struct RenderStats {
+  mut view_recomputes : Int32
+  mut patch_attempts : Int32
+  mut skipped_patches : Int32
+  mut frame_flushes : Int32
+  mut inactive_skipped_flushes : Int32
+  mut activation_flushes : Int32
 }
 
 ///|

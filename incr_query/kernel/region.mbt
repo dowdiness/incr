@@ -28,12 +28,12 @@ fn RegionEpoch::accepts(
 
 ///|
 /// A lifetime owner for Sources, Derived Values, and Queries.
-pub struct Region {
-  priv owner : StoreId
-  priv epoch : RegionEpoch
-  priv change_epoch : Ref[Int32]
-  priv next_sequence : Ref[Int32]
-  priv close_actions : Array[() -> Unit]
+struct Region {
+  owner : StoreId
+  epoch : RegionEpoch
+  change_epoch : Ref[Int32]
+  next_sequence : Ref[Int32]
+  close_actions : Array[() -> Unit]
 }
 
 ///|
