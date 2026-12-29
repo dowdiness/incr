@@ -1,10 +1,10 @@
 ///|
 /// One Store owns its clocks and identity; it owns no Region registry.
-pub struct Store {
-  priv id : StoreId
-  priv change_epoch : Ref[Int32]
-  priv next_sequence : Ref[Int32]
-  priv max_active_queries : UInt32?
+struct Store {
+  id : StoreId
+  change_epoch : Ref[Int32]
+  next_sequence : Ref[Int32]
+  max_active_queries : UInt32?
 }
 
 ///|

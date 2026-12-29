@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "dowdiness/incr_query_nodeflow_kernel/nodeflow"
 
 import {
@@ -94,19 +94,13 @@ pub(all) enum ActionObservation {
 }
 
 #derive(Eq, Hash, @debug.Debug)
-pub struct ActionReference {
-  // private fields
-}
+type ActionReference
 
 #derive(Eq, @debug.Debug)
-pub struct ActionView {
-  // private fields
-}
+type ActionView
 pub fn ActionView::action(Self) -> ActionReference
 
-pub struct AddedNode {
-  // private fields
-}
+type AddedNode
 pub fn AddedNode::actions(Self) -> ReadOnlyArray[ActionReference]
 pub fn AddedNode::inputs(Self) -> ReadOnlyArray[PortReference]
 pub fn AddedNode::node(Self) -> NodeReference
@@ -125,9 +119,7 @@ pub(all) enum BindingTarget {
 }
 
 #derive(Eq, @debug.Debug)
-pub struct ConnectionView {
-  // private fields
-}
+type ConnectionView
 pub fn ConnectionView::input(Self) -> PortReference
 pub fn ConnectionView::output(Self) -> PortReference
 
@@ -139,9 +131,7 @@ pub(all) enum EvaluationIssue {
   EvaluationLimitExceeded
 }
 
-pub struct GraphDocument {
-  // private fields
-}
+type GraphDocument
 pub fn GraphDocument::decode_json(StringView) -> Result[Self, GraphDocumentDecodeError]
 pub fn GraphDocument::encode_json(Self) -> String
 
@@ -176,9 +166,7 @@ pub(all) enum GraphEditResult {
   Changed(SurfaceSnapshot)
 }
 
-pub struct GraphRestoration {
-  // private fields
-}
+type GraphRestoration
 pub fn GraphRestoration::nodeflow(Self) -> Nodeflow
 pub fn GraphRestoration::snapshot(Self) -> SurfaceSnapshot
 
@@ -197,20 +185,14 @@ pub enum GraphRestorationRejection {
 }
 
 #derive(Eq, Hash, @debug.Debug)
-pub struct NodeReference {
-  // private fields
-}
+type NodeReference
 
 #derive(Eq, @debug.Debug)
-pub struct NodeView {
-  // private fields
-}
+type NodeView
 pub fn NodeView::kind(Self) -> @application.NodeKind
 pub fn NodeView::node(Self) -> NodeReference
 
-pub struct Nodeflow {
-  // private fields
-}
+type Nodeflow
 pub fn Nodeflow::apply(Self, GraphEdit, ObservationDemand) -> Result[GraphEditResult, GraphEditRejection] raise GraphPublicationError
 pub fn Nodeflow::close(Self) -> Unit raise GraphCloseError
 pub fn Nodeflow::document(Self) -> GraphDocument
@@ -219,9 +201,7 @@ pub fn Nodeflow::invoke(Self, ActionReference) -> ActionInvocationOutcome raise 
 pub fn Nodeflow::restore(GraphDocument, ObservationDemand) -> Result[GraphRestoration, GraphRestorationRejection] raise GraphRestorationError
 pub fn Nodeflow::snapshot(Self, ObservationDemand) -> SurfaceSnapshot raise SurfaceReadError
 
-pub struct ObservationDemand {
-  // private fields
-}
+type ObservationDemand
 pub fn ObservationDemand::empty() -> Self
 pub fn ObservationDemand::request(Self, PortReference) -> Self
 pub fn ObservationDemand::request_action(Self, ActionReference) -> Self
@@ -234,14 +214,10 @@ pub(all) enum OutputObservation {
 }
 
 #derive(Eq, Hash, @debug.Debug)
-pub struct ParameterReference {
-  // private fields
-}
+type ParameterReference
 
 #derive(Eq, @debug.Debug)
-pub struct ParameterView {
-  // private fields
-}
+type ParameterView
 pub fn ParameterView::parameter(Self) -> ParameterReference
 pub fn ParameterView::value(Self) -> @application.ParameterValue
 
@@ -252,22 +228,16 @@ pub(all) enum PortDirection {
 }
 
 #derive(Eq, Hash, @debug.Debug)
-pub struct PortReference {
-  // private fields
-}
+type PortReference
 
 #derive(Eq, @debug.Debug)
-pub struct PortView {
-  // private fields
-}
+type PortView
 pub fn PortView::direction(Self) -> PortDirection
 pub fn PortView::port(Self) -> PortReference
 pub fn PortView::required(Self) -> Bool
 pub fn PortView::value_type(Self) -> @application.PortValueType
 
-pub struct SurfaceSnapshot {
-  // private fields
-}
+type SurfaceSnapshot
 pub fn SurfaceSnapshot::action_observation(Self, ActionReference) -> ActionObservation
 pub fn SurfaceSnapshot::action_observations(Self) -> ReadOnlyArray[(ActionReference, ActionObservation)]
 pub fn SurfaceSnapshot::actions(Self) -> ReadOnlyArray[ActionView]

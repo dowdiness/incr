@@ -45,9 +45,9 @@ pub impl Hash for InternId with fn hash_combine(self, hasher) {
 /// enabling cheap identity comparison (`id1 == id2`) instead of deep structural
 /// equality. Used by the bidirectional type-checker as `MemoMap` keys for
 /// cross-revision cache stability.
-pub struct InternTable[T] {
-  priv to_id : @hashmap.HashMap[T, InternId]
-  priv values : Array[T]
+struct InternTable[T] {
+  to_id : @hashmap.HashMap[T, InternId]
+  values : Array[T]
 }
 
 ///|

@@ -35,12 +35,12 @@ pub(all) enum AdapterApplyResult {
 ///|
 /// Counts for one application projection frame.
 #derive(Eq, Debug)
-pub struct ProjectionReport {
-  priv decisions : Int32
-  priv worksheet_operations : Int32
-  priv committed_updates : Int32
-  priv draft_updates : Int32
-  priv diagnostics : Int32
+struct ProjectionReport {
+  decisions : Int32
+  worksheet_operations : Int32
+  committed_updates : Int32
+  draft_updates : Int32
+  diagnostics : Int32
 }
 
 ///|
@@ -76,9 +76,9 @@ pub fn ProjectionReport::diagnostics(self : ProjectionReport) -> Int32 {
 
 ///|
 /// Application callbacks for draft reconciliation and UI projection.
-pub struct ProjectionBindings {
-  priv drafts : () -> ReadOnlyArray[@core.DraftObservation]
-  priv apply : (@core.ProjectionDecision) -> Unit
+struct ProjectionBindings {
+  drafts : () -> ReadOnlyArray[@core.DraftObservation]
+  apply : (@core.ProjectionDecision) -> Unit
 }
 
 ///|
@@ -92,11 +92,11 @@ pub fn ProjectionBindings::ProjectionBindings(
 
 ///|
 /// Fresh authority allocated by the application shell for reset.
-pub struct ResetAuthority {
-  priv identity : @core.CollaborativeSheetId
-  priv document : @container.Document
-  priv node : @container.TreeNodeId
-  priv sheet_id : @typed_spreadsheet.SheetId
+struct ResetAuthority {
+  identity : @core.CollaborativeSheetId
+  document : @container.Document
+  node : @container.TreeNodeId
+  sheet_id : @typed_spreadsheet.SheetId
 }
 
 ///|
@@ -112,9 +112,9 @@ pub fn ResetAuthority::ResetAuthority(
 
 ///|
 /// Caller-owned immutable bootstrap seed.
-pub struct Seed {
-  priv address : String
-  priv register : @core.CellRegister
+struct Seed {
+  address : String
+  register : @core.CellRegister
 }
 
 ///|
@@ -158,9 +158,9 @@ pub enum AdapterStartResult {
 
 ///|
 /// Separate EGW synchronization and application projection results.
-pub struct RemoteApplyResult {
-  priv sync_report : @container.SyncReport
-  priv adapter_result : AdapterApplyResult
+struct RemoteApplyResult {
+  sync_report : @container.SyncReport
+  adapter_result : AdapterApplyResult
 }
 
 ///|
@@ -179,20 +179,20 @@ pub fn RemoteApplyResult::adapter_result(
 
 ///|
 /// Application-owned EGW and projection boundary.
-pub struct EgwAdapter {
-  priv runtime : @incr.Runtime
-  priv mut identity : @core.CollaborativeSheetId
-  priv mut document : @container.Document
-  priv mut node : @container.TreeNodeId
-  priv mut worksheet : @typed_spreadsheet.Worksheet
-  priv mut sheet_id : @typed_spreadsheet.SheetId
-  priv mut generation : @domain.DocumentGeneration
-  priv mut readback_override : String?
-  priv mut state : @core.ProjectionState
-  priv bindings : ProjectionBindings
-  priv reset_factory : (@domain.DocumentGeneration) -> ResetAuthority raise @container.DocumentError
-  priv addresses : ReadOnlyArray[String]
-  priv seeds : ReadOnlyArray[Seed]
+struct EgwAdapter {
+  runtime : @incr.Runtime
+  mut identity : @core.CollaborativeSheetId
+  mut document : @container.Document
+  mut node : @container.TreeNodeId
+  mut worksheet : @typed_spreadsheet.Worksheet
+  mut sheet_id : @typed_spreadsheet.SheetId
+  mut generation : @domain.DocumentGeneration
+  mut readback_override : String?
+  mut state : @core.ProjectionState
+  bindings : ProjectionBindings
+  reset_factory : (@domain.DocumentGeneration) -> ResetAuthority raise @container.DocumentError
+  addresses : ReadOnlyArray[String]
+  seeds : ReadOnlyArray[Seed]
 }
 
 ///|

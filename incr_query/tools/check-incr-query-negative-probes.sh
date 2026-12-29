@@ -15,19 +15,19 @@ expected_diagnostic() {
       printf '%s' 'Trait CutoffEq not found in package `kernel`'
       ;;
     cutoff_fields.mbt.disabled)
-      printf '%s' 'Cutoff[Int] has no field mode'
+      printf '%s' 'has type @dowdiness/incr_query.Cutoff[Int], which is a abstract type'
       ;;
     cutoff_type_owned.mbt.disabled)
       printf '%s' 'Cutoff has no method type_owned'
       ;;
     diagnostic_fields.mbt.disabled)
-      printf '%s' 'Diagnostic has no field message_text'
+      printf '%s' 'has type @dowdiness/incr_query.Diagnostic, which is a abstract type'
       ;;
     read_error_constructor.mbt.disabled)
       printf '%s' 'Cannot create values of the read-only type: CrossStore'
       ;;
     query_context_fields.mbt.disabled)
-      printf '%s' 'QueryContext has no field session'
+      printf '%s' 'has type @dowdiness/incr_query.QueryContext, which is a abstract type'
       ;;
     query_context_revision.mbt.disabled)
       printf '%s' 'QueryContext has no method revision'
@@ -48,7 +48,7 @@ expected_diagnostic() {
       printf '%s' 'Transaction has no method is_poisoned'
       ;;
     transaction_fields.mbt.disabled)
-      printf '%s' 'Transaction has no field session'
+      printf '%s' 'has type @dowdiness/incr_query.Transaction, which is a abstract type'
       ;;
     view_call.mbt.disabled)
       printf '%s' 'wanted   : function type'
@@ -57,7 +57,7 @@ expected_diagnostic() {
       printf '%s' 'does not declare a custom constructor'
       ;;
     view_fields.mbt.disabled)
-      printf '%s' 'View[Int] has no field recipe'
+      printf '%s' 'has type @dowdiness/incr_query.View[Int], which is a abstract type'
       ;;
     arbitrary_cutoff_predicate.mbt.disabled)
       printf '%s' 'Region has no method query_with_policy'

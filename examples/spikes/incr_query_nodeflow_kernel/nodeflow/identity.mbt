@@ -9,18 +9,18 @@ pub(all) enum PortDirection {
 ///|
 /// A graph-scoped opaque parameter identity.
 #derive(Eq, Hash, Debug)
-pub struct ParameterReference {
-  priv graph : Int32
-  priv node : Int32
-  priv parameter : Int32
+struct ParameterReference {
+  graph : Int32
+  node : Int32
+  parameter : Int32
 }
 
 ///|
 /// An immutable structural node projection.
 #derive(Eq, Debug)
-pub struct NodeView {
-  priv node : NodeReference
-  priv kind : @application.NodeKind
+struct NodeView {
+  node : NodeReference
+  kind : @application.NodeKind
 }
 
 ///|
@@ -38,11 +38,11 @@ pub fn NodeView::kind(self : NodeView) -> @application.NodeKind {
 ///|
 /// An immutable structural port projection.
 #derive(Eq, Debug)
-pub struct PortView {
-  priv port : PortReference
-  priv direction : PortDirection
-  priv value_type : @application.PortValueType
-  priv required : Bool
+struct PortView {
+  port : PortReference
+  direction : PortDirection
+  value_type : @application.PortValueType
+  required : Bool
 }
 
 ///|
@@ -72,9 +72,9 @@ pub fn PortView::required(self : PortView) -> Bool {
 ///|
 /// An immutable structural parameter projection.
 #derive(Eq, Debug)
-pub struct ParameterView {
-  priv parameter : ParameterReference
-  priv value : @application.ParameterValue
+struct ParameterView {
+  parameter : ParameterReference
+  value : @application.ParameterValue
 }
 
 ///|
@@ -94,8 +94,8 @@ pub fn ParameterView::value(
 ///|
 /// An immutable structural action projection.
 #derive(Eq, Debug)
-pub struct ActionView {
-  priv action : ActionReference
+struct ActionView {
+  action : ActionReference
 }
 
 ///|
@@ -107,9 +107,9 @@ pub fn ActionView::action(self : ActionView) -> ActionReference {
 ///|
 /// An immutable connection projection.
 #derive(Eq, Debug)
-pub struct ConnectionView {
-  priv input : PortReference
-  priv output : PortReference
+struct ConnectionView {
+  input : PortReference
+  output : PortReference
 }
 
 ///|
@@ -127,9 +127,9 @@ pub fn ConnectionView::output(self : ConnectionView) -> PortReference {
 ///|
 /// A graph-scoped opaque Node identity.
 #derive(Eq, Hash, Debug)
-pub struct NodeReference {
-  priv graph : Int32
-  priv node : Int32
+struct NodeReference {
+  graph : Int32
+  node : Int32
 }
 
 ///|
@@ -143,19 +143,19 @@ fn parameter_reference(
 ///|
 /// A graph-scoped opaque Port identity.
 #derive(Eq, Hash, Debug)
-pub struct PortReference {
-  priv graph : Int32
-  priv node : Int32
-  priv port : Int32
+struct PortReference {
+  graph : Int32
+  node : Int32
+  port : Int32
 }
 
 ///|
 /// A graph- and Node-scoped Action identity.
 #derive(Eq, Hash, Debug)
-pub struct ActionReference {
-  priv graph : Int32
-  priv node : Int32
-  priv action : Int32
+struct ActionReference {
+  graph : Int32
+  node : Int32
+  action : Int32
 }
 
 ///|
@@ -174,13 +174,13 @@ pub(all) struct BindingChange {
 
 ///|
 /// The immutable result of adding a Node.
-pub struct AddedNode {
-  priv node : NodeReference
-  priv inputs : ReadOnlyArray[PortReference]
-  priv outputs : ReadOnlyArray[PortReference]
-  priv actions : ReadOnlyArray[ActionReference]
-  priv parameters : ReadOnlyArray[ParameterReference]
-  priv snapshot : SurfaceSnapshot
+struct AddedNode {
+  node : NodeReference
+  inputs : ReadOnlyArray[PortReference]
+  outputs : ReadOnlyArray[PortReference]
+  actions : ReadOnlyArray[ActionReference]
+  parameters : ReadOnlyArray[ParameterReference]
+  snapshot : SurfaceSnapshot
 }
 
 ///|
@@ -323,8 +323,8 @@ priv enum DemandRequest {
 }
 
 ///|
-pub struct ObservationDemand {
-  priv requests : Array[DemandRequest]
+struct ObservationDemand {
+  requests : Array[DemandRequest]
 }
 
 ///|
@@ -357,14 +357,14 @@ pub fn ObservationDemand::request_action(
 
 ///|
 /// An immutable UI-neutral surface projection.
-pub struct SurfaceSnapshot {
-  priv nodes : ReadOnlyArray[NodeView]
-  priv ports : ReadOnlyArray[PortView]
-  priv parameters : ReadOnlyArray[ParameterView]
-  priv actions : ReadOnlyArray[ActionView]
-  priv connections : ReadOnlyArray[ConnectionView]
-  priv observations : ReadOnlyArray[(PortReference, OutputObservation)]
-  priv action_observations : ReadOnlyArray[(ActionReference, ActionObservation)]
+struct SurfaceSnapshot {
+  nodes : ReadOnlyArray[NodeView]
+  ports : ReadOnlyArray[PortView]
+  parameters : ReadOnlyArray[ParameterView]
+  actions : ReadOnlyArray[ActionView]
+  connections : ReadOnlyArray[ConnectionView]
+  observations : ReadOnlyArray[(PortReference, OutputObservation)]
+  action_observations : ReadOnlyArray[(ActionReference, ActionObservation)]
 }
 
 ///|

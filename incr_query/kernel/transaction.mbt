@@ -14,8 +14,8 @@ priv struct TransactionSession {
 
 ///|
 /// A write capability valid only during its Store.transaction callback.
-pub struct Transaction {
-  priv session : TransactionSession
+struct Transaction {
+  session : TransactionSession
 }
 
 ///|

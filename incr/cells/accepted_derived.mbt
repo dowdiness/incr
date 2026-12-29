@@ -90,14 +90,14 @@ pub extend AcceptedSnapshot with Eq::{not_equal, equal}
 /// For candidate values that are not `Eq` but carry a `Revision`, use the
 /// `BackdateEq` tier (`AcceptedDerived::accepted_memo` / `Scope::accepted_memo`),
 /// which gates acceptance by revision identity.
-pub struct AcceptedDerived[V, E] {
+struct AcceptedDerived[V, E] {
   // The fallible candidate stage. Read DIRECTLY by the accessors so a graph
   // mechanism failure (Disposed) surfaces on the read channel.
-  priv candidate : Derived[Result[V, E]]
+  candidate : Derived[Result[V, E]]
   // Graph handle for the accepted projection. Backdates on `V?`-equality, so
   // accepted-only downstream consumers do not observe current-error churn, and
   // its `changed_at()` answers `accepted_changed_at()`.
-  priv accepted_cell : Derived[V?]
+  accepted_cell : Derived[V?]
   // The eager accept fold. Runs once per committed revision; advances the
   // retained slot/status on a successful candidate read. Carries a `Bool`
   // accept-input (always `Eq`, so the fold stays on the `Eq`-bound
@@ -106,16 +106,16 @@ pub struct AcceptedDerived[V, E] {
   // invalidated on current-only churn. Only the input's CHANGE matters — the
   // value itself is discarded by `accepted_cell` — so a toggle suffices (no
   // counter, hence no overflow concept).
-  priv fold : EagerDerived[Bool]
+  fold : EagerDerived[Bool]
   // Retained acceptance state, held OUTSIDE the reactive graph (no self-cycle).
-  priv accepted_slot : Ref[V?]
-  priv last_status : Ref[AcceptStatus]
+  accepted_slot : Ref[V?]
+  last_status : Ref[AcceptStatus]
   // Internal scope owning the fold, accepted_cell, the gc anchor, and (for the
   // owns-compute / scope constructors) the candidate.
-  priv scope : Scope
+  scope : Scope
   // Persistent gc anchor on `accepted_cell`, primed so the chain
   // (accepted_cell -> fold -> candidate) survives `Runtime::gc()`.
-  priv anchor : Watch[V?]
+  anchor : Watch[V?]
 }
 
 ///|

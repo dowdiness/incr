@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "dowdiness/incr_query_testkit/model"
 
 import {
@@ -19,9 +19,7 @@ pub(all) enum CutoffKind {
 }
 
 #derive(@debug.Debug)
-pub struct CutoffScript {
-  // private fields
-}
+type CutoffScript
 pub fn CutoffScript::CutoffScript(CutoffKind, Array[Int32]) -> Self
 pub fn CutoffScript::kind(Self) -> CutoffKind
 pub fn CutoffScript::steps(Self) -> Array[Int32]
@@ -77,9 +75,7 @@ pub(all) enum ScenarioError {
 }
 
 #derive(@debug.Debug)
-pub struct Script {
-  // private fields
-}
+type Script
 pub fn Script::Script(Array[SourceInit], Array[Operation]) -> Self
 pub fn Script::initial_sources(Self) -> Array[SourceInit]
 pub fn Script::operations(Self) -> Array[Operation]

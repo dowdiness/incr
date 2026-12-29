@@ -1,8 +1,8 @@
 ///|
 /// An opaque aggregate owning one Semantic Graph and its execution domain.
-pub struct Nodeflow {
-  priv mut state : GraphState
-  priv runtime : NodeflowRuntime
+struct Nodeflow {
+  mut state : GraphState
+  runtime : NodeflowRuntime
 }
 
 ///|

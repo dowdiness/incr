@@ -21,13 +21,13 @@
 /// // Component unmounts — one cleanup call
 /// scope.dispose()
 /// ```
-pub struct Scope {
-  priv runtime : Runtime
-  priv cells : Array[CellId]
-  priv children : Array[Scope]
-  priv dispose_hooks : Array[() -> Unit]
-  priv maintenance_hooks : Array[() -> Unit]
-  priv mut disposed : Bool
+struct Scope {
+  runtime : Runtime
+  cells : Array[CellId]
+  children : Array[Scope]
+  dispose_hooks : Array[() -> Unit]
+  maintenance_hooks : Array[() -> Unit]
+  mut disposed : Bool
 }
 
 ///|

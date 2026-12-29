@@ -11,9 +11,9 @@ priv struct SourceCore[T] {
 
 ///|
 /// A typed Source with one canonical View and no direct setter.
-pub struct Source[T] {
-  priv core : SourceCore[T]
-  priv canonical_view : View[T]
+struct Source[T] {
+  core : SourceCore[T]
+  canonical_view : View[T]
 }
 
 ///|

@@ -4,6 +4,4 @@ import {
 
 supported_targets = "js"
 
-options(
-  link: { "js": { "exports": [ "typed_spreadsheet_scenario_json" ] } },
-)
+pkgtype(kind: "foreign_library")

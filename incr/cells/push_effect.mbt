@@ -3,9 +3,9 @@
 ///
 /// Runs the provided function immediately on creation to establish
 /// dependencies, then re-runs whenever any dependency changes.
-pub struct Effect {
-  priv cell_id : CellId
-  priv rt : Runtime
+struct Effect {
+  cell_id : CellId
+  rt : Runtime
 }
 
 ///|

@@ -4,9 +4,9 @@
 /// The default bundle delegates to the existing kernel state machine.
 /// Alternate internal bundles may wrap those paths to record diagnostics,
 /// but event data must not influence scheduling decisions.
-pub struct EvaluationStrategies {
-  priv pull_rebuilder : PullRebuilderStrategy
-  priv push_scheduler : PushSchedulerStrategy
+struct EvaluationStrategies {
+  pull_rebuilder : PullRebuilderStrategy
+  push_scheduler : PushSchedulerStrategy
 }
 
 ///|
@@ -29,17 +29,17 @@ pub extend EvaluationTraceSummary with Debug::{to_repr}
 
 ///|
 /// Internal recorder used by tracing strategy bundles.
-pub struct EvaluationTraceRecorder {
-  priv events : Array[RuntimeEvaluationEvent]
-  priv mut derived_pull_verification_count : Int32
-  priv mut derived_rebuild_count : Int32
-  priv mut derived_rebuild_abort_count : Int32
-  priv mut eager_derived_evaluation_count : Int32
-  priv mut effect_execution_count : Int32
-  priv mut push_queue_skip_count : Int32
-  priv mut push_propagation_count : Int32
-  priv mut changed_source_count : Int32
-  priv mut fixpoint_run_count : Int32
+struct EvaluationTraceRecorder {
+  events : Array[RuntimeEvaluationEvent]
+  mut derived_pull_verification_count : Int32
+  mut derived_rebuild_count : Int32
+  mut derived_rebuild_abort_count : Int32
+  mut eager_derived_evaluation_count : Int32
+  mut effect_execution_count : Int32
+  mut push_queue_skip_count : Int32
+  mut push_propagation_count : Int32
+  mut changed_source_count : Int32
+  mut fixpoint_run_count : Int32
 }
 
 ///|

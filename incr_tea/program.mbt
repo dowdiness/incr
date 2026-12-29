@@ -25,19 +25,19 @@ fn release_program_mount(
 /// `Runtime::batch`, and exposes the pure view through a persistent `Watch`.
 /// It is intentionally small: subscriptions, rAF, DOM rendering, and async
 /// command adapters are follow-up edges for the Incremental TEA prototype.
-pub struct Program[Msg, View] {
-  priv runtime : @incr.Runtime
-  priv scope : @incr.Scope
-  priv update : (Msg) -> Cmd[Msg]
-  priv messages : @queue.Queue[Msg]
-  priv after_flush : @queue.Queue[((Cmd[Msg]) -> Unit) -> Unit]
-  priv mut mount_registrations : Array[ProgramMountRegistration]
-  priv mut next_mount_id : Int32
-  priv mut is_draining : Bool
-  priv view_watch : @incr.Watch[View]
-  priv subscriptions_watch : @incr.Watch[Subscriptions[Msg]]?
-  priv sub_manager : SubscriptionsManager[Msg]?
-  priv _view_id : @incr.CellId
+struct Program[Msg, View] {
+  runtime : @incr.Runtime
+  scope : @incr.Scope
+  update : (Msg) -> Cmd[Msg]
+  messages : @queue.Queue[Msg]
+  after_flush : @queue.Queue[((Cmd[Msg]) -> Unit) -> Unit]
+  mut mount_registrations : Array[ProgramMountRegistration]
+  mut next_mount_id : Int32
+  mut is_draining : Bool
+  view_watch : @incr.Watch[View]
+  subscriptions_watch : @incr.Watch[Subscriptions[Msg]]?
+  sub_manager : SubscriptionsManager[Msg]?
+  _view_id : @incr.CellId
 }
 
 ///|

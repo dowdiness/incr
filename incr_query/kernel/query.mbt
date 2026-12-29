@@ -27,8 +27,8 @@ priv enum CutoffMode[V] {
 
 ///|
 /// An opaque optional propagation-equivalence policy.
-pub struct Cutoff[V] {
-  priv mode : CutoffMode[V]
+struct Cutoff[V] {
+  mode : CutoffMode[V]
 }
 
 ///|
@@ -75,9 +75,9 @@ priv struct QueryCore[K, V] {
 
 ///|
 /// A typed keyed Query recipe.
-pub struct Query[K, V] {
-  priv core : QueryCore[K, V]
-  priv make_view : (K) -> View[V]
+struct Query[K, V] {
+  core : QueryCore[K, V]
+  make_view : (K) -> View[V]
 }
 
 ///|

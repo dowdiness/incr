@@ -4,6 +4,12 @@ All notable changes to `dowdiness/incr` are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Target MoonBit 1.0.0-rc3 in CI. Types whose fields were all private are now
+  declared without `pub`, as rc3 asks. Their fields were never accessible, so
+  callers do not change.
+
 ## [v0.16.0] - 2026-11-18
 
 ### Breaking

@@ -1,9 +1,9 @@
 ///|
 /// Human-facing context with no equality or stable formatting contract.
 #derive(Debug)
-pub struct Diagnostic {
-  priv message_text : String
-  priv help_text : String?
+struct Diagnostic {
+  message_text : String
+  help_text : String?
 }
 
 ///|
